@@ -10,13 +10,13 @@ This repository is an end-to-end Parity demo for TypeScript and Node's native te
 
 ## What this sample proves
 
-`formatCurrency.ts` reaches 80% when every test is combined, but `formatCurrency.test.ts` owns only 44%. `discount.test.ts` supplies the other coverage by using currency helpers inside its own scenario.
+`formatCurrency.ts` reaches 77.78% when every test is combined, but `formatCurrency.test.ts` owns only 48.15%. `discount.test.ts` supplies the other coverage by using currency helpers inside its own scenario.
 
 | Source file | Belonging test | All tests | Belonging test | Attribution |
 | --- | --- | ---: | ---: | ---: |
-| `src/formatCurrency.ts` | `tests/formatCurrency.test.ts` | 80% | 44% | `2|1` |
+| `src/formatCurrency.ts` | `tests/formatCurrency.test.ts` | 77.78% | 48.15% | `2|1` |
 | `src/discount.ts` | `tests/discount.test.ts` | 100% | 100% | `1|0` |
-| Project total | - | 81.48% | - | - |
+| Project total | - | 80.65% | - | - |
 
 `coverage-attribution` uses `total covering tests|non-matching covering tests`. The `2|1` result exposes cross-test coverage that a normal aggregate percentage cannot.
 
@@ -47,10 +47,10 @@ To inspect the same generated reports without rerunning Node:
 parity check --config=parity.yaml --format=json
 ```
 
-The expected result is `passed = true`, `global_coverage = 81.48`, and the file-level values shown above. No coverage fixture is committed.
+The expected result is `passed = true`, `global_coverage = 80.65`, and the file-level values shown above. No coverage fixture is committed.
 
 ## CI
 
-GitHub Actions installs locked npm dependencies, runs the complete Node test suite, installs public `testparity/parity:^1.2`, and executes `parity test`. The generated `.parity/per-test` directory and JSON result are uploaded as the `parity-per-test-evidence` artifact for 14 days. No private token is required.
+GitHub Actions installs locked npm dependencies, runs the complete Node test suite, and runs the [TestParity action](https://github.com/testparity/actions), which downloads the checksum-verified CLI and executes `parity test`. The generated `.parity/per-test` directory and JSON result are uploaded as the `parity-per-test-evidence` artifact for 14 days. No private token is required.
 
 [![advertisement](https://ads.servead.net/i/0f68bdb3-bfa3-4228-b1d9-3e0018e8385e.svg)](https://ads.servead.net/c/0f68bdb3-bfa3-4228-b1d9-3e0018e8385e)
